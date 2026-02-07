@@ -1,0 +1,95 @@
+﻿<UserControl x:Class="fwpf_users.View.HotelDashboardControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:oxy="clr-namespace:OxyPlot.SkiaSharp.Wpf;assembly=OxyPlot.SkiaSharp.Wpf"
+             Background="#1E1E2F">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+
+            <!-- عنوان رئيسي -->
+            <TextBlock Text="لوحة مؤشرات مدير الفندق"
+                       FontSize="26" FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <!-- KPIs رقمية -->
+            <WrapPanel Orientation="Horizontal" Margin="10" HorizontalAlignment="Center">
+                <Border Background="#2E2E2E" CornerRadius="10" Padding="10" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="الحضور اليوم" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding AttendanceToday}" FontSize="24" Foreground="Lime"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#2E2E2E" CornerRadius="10" Padding="10" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="الغياب المؤكد" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding ConfirmedAbsence}" FontSize="24" Foreground="OrangeRed"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#2E2E2E" CornerRadius="10" Padding="10" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="المبيعات اليوم" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding SalesToday}" FontSize="24" Foreground="SkyBlue"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#2E2E2E" CornerRadius="10" Padding="10" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="الشكاوى اليوم" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding ComplaintsToday}" FontSize="24" Foreground="Yellow"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <!-- الرسوم البيانية -->
+            <TextBlock Text="الرسوم البيانية" FontSize="22" FontWeight="Bold" Foreground="White" Margin="0,30,0,10" HorizontalAlignment="Center"/>
+            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Border Background="#2A2A2A" CornerRadius="10" Padding="10" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="توزيع الحضور" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <oxy:PlotView Model="{Binding AttendancePieModel}" Height="250" Width="400"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#2A2A2A" CornerRadius="10" Padding="10" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="المبيعات اليومية" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <oxy:PlotView Model="{Binding SalesLineModel}" Height="250" Width="400"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Border Background="#2A2A2A" CornerRadius="10" Padding="10" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="الشكاوى" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <oxy:PlotView Model="{Binding ComplaintsBarModel}" Height="250" Width="400"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#2A2A2A" CornerRadius="10" Padding="10" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="فعالية الأقسام" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <oxy:PlotView Model="{Binding EfficiencyBarModel}" Height="250" Width="400"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <!-- جدول تقارير -->
+            <TextBlock Text="تفاصيل المبيعات" FontSize="22" FontWeight="Bold" Foreground="White" Margin="0,30,0,10" HorizontalAlignment="Center"/>
+            <DataGrid ItemsSource="{Binding SalesDetails}" AutoGenerateColumns="False"
+                      Background="#121212" Foreground="White" Margin="10">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="المنتج" Binding="{Binding ProductName}"/>
+                    <DataGridTextColumn Header="طريقة الدفع" Binding="{Binding PaymentMethod}"/>
+                    <DataGridTextColumn Header="الإيرادات" Binding="{Binding TotalRevenue}"/>
+                    <DataGridTextColumn Header="الوحدات المباعة" Binding="{Binding TotalUnitsSold}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

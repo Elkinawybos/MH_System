@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Fingerprint_Contracts/Fingerprint_Contracts.csproj" Id="6b2532aa-721f-48e5-9584-c545078204e8" />
+  <Project Path="Fingerprint_DeviceWrapper/Fingerprint_DeviceWrapper.csproj" Id="b8880a4c-2e76-4bc7-b4e5-3770fdb1d8cd" />
+  <Project Path="Fingerprint_WCF_Host/Fingerprint_WCF_Host.csproj" Id="7cb14047-71d8-42e3-9acd-1f4468285885" />
+  <Project Path="fwpf_users/fwpf_users.csproj" Id="68c010f2-de30-4068-b1a3-e1fbd01b3f88" />
+  <Project Path="MH1_HotelCore/MH1_HotelCore.csproj" />
+</Solution>

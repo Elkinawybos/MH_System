@@ -1,0 +1,124 @@
+﻿<UserControl x:Class="fwpf_users.View.SystemAdminDashboard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:fwpf_users.ViewModels" xmlns:vm1="clr-namespace:fwpf_users.View"
+             Background="#12121A">
+
+   
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="220"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="📊 لوحة مدير النظام - الحالة الفنية"
+                       FontSize="28" FontWeight="Bold"
+                       Foreground="White" DockPanel.Dock="Left"/>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Content="🔄 اختبار DB" Margin="5" Width="120" Height="40"/>
+                <Button Content="🔄 مزامنة البصمات" Margin="5" Width="150" Height="40"/>
+                <Button Content="📁 نسخة احتياطية" Margin="5" Width="150" Height="40"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- KPIs -->
+        <UniformGrid Grid.Row="1" Columns="4" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="0,0,0,20">
+
+            <!-- حالة النظام -->
+            <Border Background="#1E1E2A" CornerRadius="10" Padding="15" Margin="10">
+                <StackPanel>
+                    <TextBlock Text="حالة النظام" Foreground="White" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding SystemStatus}" FontSize="24" Foreground="{Binding SystemStatusColor}"/>
+                    <TextBlock Text="{Binding SystemStatusDetails}" Foreground="LightGray" FontSize="12"/>
+                </StackPanel>
+            </Border>
+
+            <!-- قاعدة البيانات -->
+            <Border Background="#1E1E2A" CornerRadius="10" Padding="15" Margin="10">
+                <StackPanel>
+                    <TextBlock Text="قاعدة البيانات" Foreground="White" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding DbStatus}" FontSize="24" Foreground="{Binding DbStatusColor}"/>
+                    <TextBlock Text="{Binding DbLatency, StringFormat={}{0} ms}" Foreground="LightGray" FontSize="12"/>
+                </StackPanel>
+            </Border>
+
+            <!-- أجهزة البصمة -->
+            <Border Background="#1E1E2A" CornerRadius="10" Padding="15" Margin="10">
+                <StackPanel>
+                    <TextBlock Text="أجهزة البصمة" Foreground="White" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding FingerprintDevicesConnected}" FontSize="24" Foreground="LightBlue"/>
+                    <TextBlock Foreground="LightGray" FontSize="12">
+                        <Run Text="آخر مزامنة: "/>
+                        <Run Text="{Binding FingerprintLastSync}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- النسخ الاحتياطية -->
+            <Border Background="#1E1E2A" CornerRadius="10" Padding="15" Margin="10">
+                <StackPanel>
+                    <TextBlock Text="النسخ الاحتياطية" Foreground="White" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding LastBackupStatus}" FontSize="24" Foreground="Orange"/>
+                    <TextBlock Foreground="LightGray" FontSize="12">
+                        <Run Text="آخر نسخة: "/>
+                        <Run Text="{Binding LastBackupDate}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Logs & Metrics -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- التنبيهات -->
+            <Border Grid.Column="0" Background="#15151B" CornerRadius="10" Padding="10" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="🔔 التنبيهات المفتوحة" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <ListBox ItemsSource="{Binding OpenAlerts}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="0,4">
+                                    <TextBlock Text="{Binding Time}" Foreground="LightGray" Width="120"/>
+                                    <TextBlock Text="{Binding Message}" Foreground="White"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <!-- مؤشرات الأداء -->
+            <Border Grid.Column="1" Background="#15151B" CornerRadius="10" Padding="10">
+                <StackPanel>
+                    <TextBlock Text="📈 مؤشرات الأداء" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <TextBlock Foreground="LightGray">
+                        <Run Text="CPU: "/>
+                        <Run Text="{Binding CpuUsage}"/>
+                        <Run Text="% | RAM: "/>
+                        <Run Text="{Binding RamUsage}"/>
+                        <Run Text="%"/>
+                    </TextBlock>
+                    <TextBlock Foreground="LightGray">
+                        <Run Text="المعاملات اليوم: "/>
+                        <Run Text="{Binding TransactionsToday}"/>
+                    </TextBlock>
+                    <TextBlock Foreground="LightGray">
+                        <Run Text="المبيعات اليوم: "/>
+                        <Run Text="{Binding SalesToday}"/>
+                    </TextBlock>
+                    <TextBlock Foreground="LightGray">
+                        <Run Text="شكاوى جديدة: "/>
+                        <Run Text="{Binding ComplaintsToday}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<LangVersion>10.0</LangVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<AssemblyName>fwpf_users</AssemblyName>
+		<RootNamespace>fwpf_users</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- مكتبات الرسوم والتحليلات -->
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+		<PackageReference Include="GLGraphics" Version="1.0.8" />
+		<PackageReference Include="OxyPlot.Core" Version="2.2.0" />
+		<PackageReference Include="OxyPlot.Wpf" Version="2.2.0" />
+		<PackageReference Include="OxyPlot.SkiaSharp" Version="2.2.0" />
+		<PackageReference Include="OxyPlot.SkiaSharp.Wpf" Version="2.2.0" />
+		<PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.0-beta.513" />
+
+		<!-- مكتبات التعامل مع الملفات والتقارير -->
+		<PackageReference Include="ClosedXML" Version="0.102.0" />
+		<PackageReference Include="DocumentFormat.OpenXml" Version="3.1.0" />
+		<PackageReference Include="System.IO.Packaging" Version="8.0.1" />
+
+		<!-- مكتبات قواعد البيانات والـ Hosting -->
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.3" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\MH1_HotelCore\MH1_HotelCore.csproj" />
+	</ItemGroup>
+
+</Project>

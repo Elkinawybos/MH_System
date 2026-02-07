@@ -1,0 +1,109 @@
+﻿<UserControl x:Class="fwpf_users.View.FingerprintLogsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#1E1E2F">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===========================
+             ✅  الفلاتر (Filters Panel)
+             =========================== -->
+        <Border Background="#252537" Padding="15" CornerRadius="8">
+            <StackPanel Orientation="Vertical" Margin="5">
+
+                <!-- ✅ اختيار المستوى -->
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+                    <TextBlock Text="نوع البحث:" Foreground="White" Width="120" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="SearchLevelBox"
+                              Width="200"
+                              SelectedIndex="0"
+                              ItemsSource="{Binding SearchLevels}"
+                              SelectedItem="{Binding SelectedSearchLevel}"
+                              Background="#333"
+                              Foreground="White"/>
+                </StackPanel>
+
+                <!-- ✅ اختيار الموظف / القسم / الفندق -->
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+                    <TextBlock Text="الموظف / القسم / الفندق:" Foreground="White" Width="180" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="EntitySelector"
+                              Width="250"
+                              ItemsSource="{Binding EntityList}"
+                              SelectedItem="{Binding SelectedEntity}"
+                              Background="#333"
+                              Foreground="White"/>
+                </StackPanel>
+
+                <!-- ✅ التاريخ من / إلى -->
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+                    <TextBlock Text="من تاريخ:" Foreground="White" Width="120" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="FromDate" Width="150" SelectedDate="{Binding FromDate}"/>
+
+                    <TextBlock Text="إلى تاريخ:" Foreground="White" Width="120" Margin="20 0 0 0" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="ToDate" Width="150" SelectedDate="{Binding ToDate}"/>
+                </StackPanel>
+
+                <!-- ✅ الوقت من / إلى -->
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+                    <TextBlock Text="من وقت:" Foreground="White" Width="120" VerticalAlignment="Center"/>
+                    <TextBox x:Name="FromTime" Width="150" Text="{Binding FromTime}" Background="#333" Foreground="White"/>
+
+                    <TextBlock Text="إلى وقت:" Foreground="White" Width="120" Margin="20 0 0 0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="ToTime" Width="150" Text="{Binding ToTime}" Background="#333" Foreground="White"/>
+                </StackPanel>
+
+                <!-- ✅ اختيار الجهاز -->
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+                    <TextBlock Text="الجهاز:" Foreground="White" Width="120" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="DeviceSelector"
+                              Width="200"
+                              ItemsSource="{Binding Devices}"
+                              SelectedItem="{Binding SelectedDevice}"
+                              Background="#333"
+                              Foreground="White"/>
+                </StackPanel>
+
+                <!-- ✅ نوع الاستعلام -->
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+                    <TextBlock Text="نوع الاستعلام:" Foreground="White" Width="120" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="QueryTypeBox"
+                              Width="200"
+                              SelectedIndex="0"
+                              ItemsSource="{Binding QueryTypes}"
+                              SelectedItem="{Binding SelectedQueryType}"
+                              Background="#333"
+                              Foreground="White"/>
+                </StackPanel>
+
+                <!-- ✅ زر البحث -->
+                <Button Content="بحث"
+                        Width="120"
+                        Height="35"
+                        HorizontalAlignment="Left"
+                        Background="#4CAF50"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Click="Search_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ===========================
+             ✅  النتائج (Results Grid)
+             =========================== -->
+        <DataGrid Grid.Row="1"
+                  Margin="0 15 0 0"
+                  ItemsSource="{Binding Results}"
+                  AutoGenerateColumns="True"
+                  Background="#121212"
+                  Foreground="White"
+                  RowBackground="#1E1E2F"
+                  AlternatingRowBackground="#2A2A3D"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsReadOnly="True"/>
+    </Grid>
+</UserControl>

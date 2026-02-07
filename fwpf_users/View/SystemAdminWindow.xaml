@@ -1,0 +1,111 @@
+<Window x:Class="fwpf_users.View.SystemAdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:view="clr-namespace:fwpf_users.View"
+        Title="لوحة مدير النظام - MH1 Solution"
+        Height="1060" Width="1400"
+        Background="#1E1E2F"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+
+        <!-- ✅ ستايل زرائر موحد -->
+        <Style x:Key="SideButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#2A2A3A"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3A3A4A"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#505065"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    </Window.Resources>
+
+    <DockPanel>
+
+        <!-- ✅ Header -->
+        <Border DockPanel.Dock="Top" Height="140" Background="{StaticResource SystemHeaderBrush}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Source="{StaticResource AppLogo}" Width="100" Height="100"
+                       Margin="30,0,0,0" VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,30,0">
+                    <TextBlock Text="لوحة مدير النظام" FontSize="32" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="إدارة النظام والأجهزة" FontSize="18" Foreground="#FFD700"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ✅ Footer -->
+        <Border DockPanel.Dock="Bottom" Height="30" Background="{StaticResource SystemFooterBrush}">
+            <TextBlock Text="BOS @ Elkinawy" Foreground="Gold" FontSize="15"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- ✅ Sidebar -->
+        <Border DockPanel.Dock="Right" Background="#000000" Width="220" Padding="10" Opacity="0.9">
+            <StackPanel>
+
+                <TextBlock Text="التقارير" Foreground="White" FontSize="18" Margin="5"/>
+                <Button Content="تقرير TXT" Click="ExportSystemAdminReportTxt" Style="{StaticResource SideButtonStyle}"/>
+                <Button Content="تقرير Word" Click="ExportSystemAdminReportWord" Style="{StaticResource SideButtonStyle}"/>
+                <Button Content="تقرير Excel" Click="ExportSystemAdminReportExcel" Style="{StaticResource SideButtonStyle}"/>
+                <Separator/>
+
+                <TextBlock Text="الأقسام" Foreground="White" FontSize="18" Margin="5"/>
+                <Button Content="الموارد البشرية" Click="OpenHRWindow" Style="{StaticResource SideButtonStyle}"/>
+                <Button Content="المبيعات (Accounts)" Click="OpenAccountsWindow" Style="{StaticResource SideButtonStyle}"/>
+                <Button Content="الشكاوى (Quality)" Click="OpenQualityWindow" Style="{StaticResource SideButtonStyle}"/>
+                <Button Content="الفندق (Supervisor)" Click="OpenSupervisorWindow" Style="{StaticResource SideButtonStyle}"/>
+                <Separator/>
+
+                <TextBlock Text="النظام" Foreground="White" FontSize="18" Margin="5"/>
+                <Button Content="إعدادات أجهزة البصمة" Click="OpenFingerprintDevicesWindow" Style="{StaticResource SideButtonStyle}"/>
+                <Button Content="Project Health" Click="OpenProjectHealthWindow" Style="{StaticResource SideButtonStyle}"/>
+                <Button Content="الإعدادات الفنية" Click="OpenSettingsWindow" Style="{StaticResource SideButtonStyle}"/>
+                <Separator/>
+
+                <TextBlock Text="الصلاحيات" Foreground="White" FontSize="18" Margin="5"/>
+                <Button Content="إدارة المستخدمين" Click="ManageUsers" Style="{StaticResource SideButtonStyle}"/>
+                <Button Content="إدارة الأدوار" Click="ManageRoles" Style="{StaticResource SideButtonStyle}"/>
+                <Separator/>
+
+                <Button Content="تسجيل الخروج" Click="Logout" Style="{StaticResource SideButtonStyle}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ✅ Main Content Area -->
+        <Grid Margin="20">
+            <ContentControl x:Name="MainContent"/>
+        </Grid>
+
+    </DockPanel>
+</Window>

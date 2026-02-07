@@ -1,0 +1,71 @@
+﻿<Window x:Class="fwpf_users.View.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="تسجيل الدخول"
+        Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E1E2F">
+
+    <Window.Resources>
+        <ResourceDictionary Source="/Resources/Resources.xaml"/>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- الفوتر الرسمي -->
+        <Border DockPanel.Dock="Bottom" Height="40" Background="{StaticResource SystemFooterBrush}">
+            <TextBlock Text="BOS @ Elkinawy" Foreground="Gold" FontSize="16"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- المحتوى الرئيسي داخل برواز -->
+        <Grid Margin="40,20,40,20">
+            <Border Background="#2E2E3A" CornerRadius="12" Padding="30">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- اللوجو المكبّر -->
+                    <Image Grid.Row="0" Source="{StaticResource AppLogo}" Width="140" Height="140"
+                           HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                    <!-- اسم المستخدم -->
+                    <StackPanel Grid.Row="1" Margin="0,10">
+                        <TextBlock Text="اسم المستخدم" Foreground="LightGray" FontSize="16"/>
+                        <TextBox Height="35" FontSize="16"
+                                 Background="#1E1E2F" Foreground="White" BorderBrush="Gray"
+                                 Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <!-- كلمة المرور -->
+                    <StackPanel Grid.Row="2" Margin="0,10">
+                        <TextBlock Text="كلمة المرور" Foreground="LightGray" FontSize="16"/>
+                        <PasswordBox x:Name="PasswordBox"
+                                     Height="35" FontSize="16"
+                                     Background="#1E1E2F" Foreground="White" BorderBrush="Gray"/>
+                    </StackPanel>
+
+                    <!-- زر الدخول -->
+                    <Button Grid.Row="3" Content="دخول" Height="40" Margin="0,20,0,0"
+                            Background="#4D0000" Foreground="White" FontSize="16" FontWeight="Bold"
+                            HorizontalAlignment="Center" Width="120"
+                            Click="LoginButton_Click"/>
+                    <!-- ✅ هنا استخدمنا Click بدل Command -->
+
+                    <!-- رسالة الحالة -->
+                    <TextBlock Grid.Row="4" Text="{Binding Message}" Foreground="OrangeRed"
+                               FontSize="14" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+
+                    <!-- تلميح النسخة -->
+                    <TextBlock Grid.Row="4" Text="نسخة النظام: MH-w2 | رمز الدخول الآمن"
+                               Foreground="Gray" FontSize="12" HorizontalAlignment="Center"
+                               VerticalAlignment="Bottom" Margin="0,40,0,0"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

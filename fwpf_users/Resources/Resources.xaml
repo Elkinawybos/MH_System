@@ -1,0 +1,74 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:System="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Logo resource -->
+    <BitmapImage x:Key="AppLogo" UriSource="/Assets/logo.png"/>
+
+    <!-- Primary Dark Brush (مفتاح ناقص) -->
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#1E1E2F"/>
+
+    <!-- System (black + fixed dark gray) -->
+    <LinearGradientBrush x:Key="SystemHeaderBrush" StartPoint="1,0" EndPoint="0,0">
+        <GradientStop Color="#000000" Offset="0"/>
+        <GradientStop Color="#404040" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SystemFooterBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#000000" Offset="0.35"/>
+        <GradientStop Color="#404040" Offset="0.55"/>
+        <GradientStop Color="#000000" Offset="0.75"/>
+    </LinearGradientBrush>
+
+    <!-- HR (dark green + fixed dark gray) -->
+    <LinearGradientBrush x:Key="HRHeaderBrush" StartPoint="1,0" EndPoint="0,0">
+        <GradientStop Color="#003300" Offset="0"/>
+        <GradientStop Color="#404040" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HRFooterBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#003300" Offset="0.35"/>
+        <GradientStop Color="#404040" Offset="0.55"/>
+        <GradientStop Color="#003300" Offset="0.75"/>
+    </LinearGradientBrush>
+
+    <!-- Quality (dark purple + fixed dark gray) -->
+    <LinearGradientBrush x:Key="QualityHeaderBrush" StartPoint="1,0" EndPoint="0,0">
+        <GradientStop Color="#2E0854" Offset="0"/>
+        <GradientStop Color="#404040" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="QualityFooterBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#2E0854" Offset="0.35"/>
+        <GradientStop Color="#404040" Offset="0.55"/>
+        <GradientStop Color="#2E0854" Offset="0.75"/>
+    </LinearGradientBrush>
+
+    <!-- Accounts (dark red + fixed dark gray) -->
+    <LinearGradientBrush x:Key="AccountsHeaderBrush" StartPoint="1,0" EndPoint="0,0">
+        <GradientStop Color="#4D0000" Offset="0"/>
+        <GradientStop Color="#404040" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AccountsFooterBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#4D0000" Offset="0.35"/>
+        <GradientStop Color="#404040" Offset="0.55"/>
+        <GradientStop Color="#4D0000" Offset="0.75"/>
+    </LinearGradientBrush>
+
+    <!-- Settings (dark gray variant + fixed dark gray) -->
+    <LinearGradientBrush x:Key="SettingsHeaderBrush" StartPoint="1,0" EndPoint="0,0">
+        <GradientStop Color="#202020" Offset="0"/>
+        <GradientStop Color="#404040" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SettingsFooterBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#202020" Offset="0.35"/>
+        <GradientStop Color="#404040" Offset="0.55"/>
+        <GradientStop Color="#202020" Offset="0.75"/>
+    </LinearGradientBrush>
+
+    <!-- Footer Text -->
+    <System:String x:Key="SystemFooterText">BOS @ Elkinawy</System:String>
+
+</ResourceDictionary>
